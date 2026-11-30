@@ -52,11 +52,39 @@ def search_task():
     if not found:
         print("Task not found.")
 
+# Function to remove a task
+def remove_task():
+
+    view_tasks()
+
+    if len(tasks) == 0:
+        return
+
+    try:
+        choice = int(input("Enter task number to remove: "))
+
+        if 1 <= choice <= len(tasks):
+
+            removed_task = tasks.pop(choice - 1)
+
+            print(removed_task[0], "removed successfully!")
+
+        else:
+            print("Invalid task number.")
+
+    except ValueError:
+        print("Please enter a valid number.")
+
 # Testing the functions
 
+add_task()
 add_task()
 add_task()
 
 view_tasks()
 
 search_task()
+
+remove_task()
+
+view_tasks()
