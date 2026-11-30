@@ -75,6 +75,33 @@ def remove_task():
     except ValueError:
         print("Please enter a valid number.")
 
+# Function to mark a task as completed
+def mark_done():
+
+    view_tasks()
+
+    if len(tasks) == 0:
+        return
+
+    try:
+        choice = int(input("Enter task number to mark as done: "))
+
+        if 1 <= choice <= len(tasks):
+
+            # Get the selected task
+            task_name = tasks[choice - 1][0]
+
+            # Replace the old tuple with a new tuple
+            tasks[choice - 1] = (task_name, "Done")
+
+            print("Task marked as completed!")
+
+        else:
+            print("Invalid task number.")
+
+    except ValueError:
+        print("Please enter a valid number.")
+
 # Testing the functions
 
 add_task()
@@ -86,5 +113,7 @@ view_tasks()
 search_task()
 
 remove_task()
+
+mark_done()
 
 view_tasks()
