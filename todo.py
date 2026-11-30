@@ -102,18 +102,41 @@ def mark_done():
     except ValueError:
         print("Please enter a valid number.")
 
-# Testing the functions
+# Main menu of the To-Do List Manager
 
-add_task()
-add_task()
-add_task()
+while True:
 
-view_tasks()
+    print("\n========================================")
+    print("          TO-DO LIST MANAGER")
+    print("========================================")
 
-search_task()
+    print("1. Add Task")
+    print("2. Remove Task")
+    print("3. View Tasks")
+    print("4. Mark Task as Done")
+    print("5. Search Task")
+    print("6. Exit")
 
-remove_task()
+    choice = input("\nEnter your choice: ")
 
-mark_done()
+    if choice == "1":
+        add_task()
 
-view_tasks()
+    elif choice == "2":
+        remove_task()
+
+    elif choice == "3":
+        view_tasks()
+
+    elif choice == "4":
+        mark_done()
+
+    elif choice == "5":
+        search_task()
+
+    elif choice == "6":
+        print("Thank you for using To-Do List Manager!")
+        break
+
+    else:
+        print("Invalid choice! Please try again.")
