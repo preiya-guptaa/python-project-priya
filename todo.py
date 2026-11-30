@@ -21,7 +21,42 @@ def add_task():
         print("Task added successfully!")
 
 
-# Testing the add task function
+# Function to display all tasks
+def view_tasks():
+
+    if len(tasks) == 0:
+        print("No tasks available.")
+
+    else:
+        print("\n========== YOUR TASKS ==========")
+
+        for index, task in enumerate(tasks):
+            print(f"{index + 1}. {task[0]} - {task[1]}")
+
+        print("================================")
+
+# Function to search for a task
+def search_task():
+
+    search_name = input("Enter task name to search: ")
+
+    found = False
+
+    for task in tasks:
+
+        if search_name.lower() in task[0].lower():
+            print("Task Found:", task[0])
+            print("Status:", task[1])
+            found = True
+
+    if not found:
+        print("Task not found.")
+
+# Testing the functions
+
+add_task()
 add_task()
 
-print("\nCurrent Tasks:", tasks)
+view_tasks()
+
+search_task()
